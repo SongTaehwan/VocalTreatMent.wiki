@@ -1,4 +1,8 @@
 ### 문제 발견
+<p align="center">
+ <img width="378" alt="Screenshot 2022-07-20 at 3 26 45 PM" src="https://user-images.githubusercontent.com/42037023/179911924-a5ffda4a-ea41-47e9-b4cd-41bda5bdbf09.png">
+</p>
+
 - UI 작업 후 아래의 `에러 로그`를 `Xcode Console` 에서 발견하였다. 그러나 `시뮬레이터 화면 상으로는 문제가 드나보이지는 않았다`.
 - StackView 의 Distribution 과 Spacing 속성을 문제의 시작점으로 보고 디버깅을 시작하였다.
 ```Bash
@@ -24,6 +28,7 @@ The methods in the UIConstraintBasedLayoutDebugging category on UIView listed in
 3. 결국 레이아웃 코드를 다시 살펴보았다.
 
 ### 원인
+
 ```Swift
 // Horizontal 스택뷰 안에 버튼 A, B
 let hStack = UIStackView(arrangedSubviews: [buttonA, buttonA])
@@ -36,7 +41,8 @@ hStack.snp.makeConstraints { make in
      make.height.equalTo(50)
 }
 
-let vStack = UIStackView(arrangedSubviews: [timeLabel, timeControlStack, playButton])
+// Vertical 스택뷰는 레이블과 Horizontal 스택뷰, 버튼을 가지고 있다.
+let vStack = UIStackView(arrangedSubviews: [title, hStack, buttonC])
 
 vStack.axis = .vertical
 vStack.distribution = .fillProportionally
@@ -46,6 +52,7 @@ stack.snp.makeConstraints { make in
     make.centerX.equalTo(view.safeAreaLayoutGuide)
     make.horizontalEdges.equalTo(view.safeAreaLayoutGuide).inset(30)
     make.height.equalTo(160)
+
     make.bottom.equalTo(view.safeAreaLayoutGuide).inset(100)
 }
 ```
