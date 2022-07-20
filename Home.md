@@ -1,1 +1,2 @@
-Welcome to the VocalTreatMent wiki!
+## 소개
+VocalTreatMent 프로젝트를 진행하면서 겪은 문제와 해결을 기록으로 남기고자 합니다.
