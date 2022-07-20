@@ -1,4 +1,4 @@
-### 문제 발견
+## 문제 발견
 <p align="center">
  <img width="378" alt="Screenshot 2022-07-20 at 3 26 45 PM" src="https://user-images.githubusercontent.com/42037023/179911924-a5ffda4a-ea41-47e9-b4cd-41bda5bdbf09.png">
 </p>
@@ -22,12 +22,12 @@ The methods in the UIConstraintBasedLayoutDebugging category on UIView listed in
 ```
 
 
-### 디버깅 과정
+## 디버깅 과정
 1. `View Debugger` 를 통해 자세한 정보를 얻어보려고 시도했으나 `AutoLayout 과 관련된 경고나 에러를 발견할 수 없었다`.
 2. [비슷한 문제 상황에 대한 글](https://stackoverflow.com/a/41762594/12922859)을 찾게 되었고, View 를 만드는 방식에 문제가 있을지 모른다는 힌트를 얻게 된다.
 3. 결국 레이아웃 코드를 다시 살펴보았다.
 
-### 원인
+## 원인
 
 ```Swift
 // Horizontal 스택뷰 안에 버튼 A, B
@@ -57,8 +57,8 @@ stack.snp.makeConstraints { make in
 }
 ```
 
-### 시도
+## 시도
 
-### 해결
+## 해결
 
-### 회고
+## 회고
