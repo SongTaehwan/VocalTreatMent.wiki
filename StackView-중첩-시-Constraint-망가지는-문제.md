@@ -6,6 +6,7 @@
 - UI 작업 후 아래의 `에러 로그`를 `Xcode Console` 에서 발견하였다. 그러나 `시뮬레이터 화면 상으로는 문제가 드나보이지는 않았다`.
 - StackView 의 Distribution 과 Spacing 속성을 문제의 시작점으로 보고 디버깅을 시작하였다.
 - `Spacing 값이 아래의 에러를 발생시킨다는 것을 알게 되었다`.
+
 ```Bash
 (
     "<NSLayoutConstraint:0x600000e3dd60 'fittingSizeHTarget' UIStackView:0x7fcfce8061b0.width == 0   (active)>",
@@ -22,11 +23,17 @@ Make a symbolic breakpoint at UIViewAlertForUnsatisfiableConstraints to catch th
 The methods in the UIConstraintBasedLayoutDebugging category on UIView listed in <UIKitCore/UIView.h> may also be helpful.
 ```
 
-
-## 디버깅 과정
+## 시도.1
 1. `View Debugger` 를 통해 자세한 정보를 얻어보려고 시도했으나 `AutoLayout 과 관련된 경고나 에러를 발견할 수 없었다`.
 2. [비슷한 문제 상황에 대한 글](https://stackoverflow.com/a/41762594/12922859)을 찾게 되었고, View 를 만드는 방식에 문제가 있을지 모른다는 힌트를 얻게 된다.
-3. 결국 레이아웃 코드를 다시 살펴보았다.
+3. 레이아웃 코드를 다시 살펴보았으나 명확한 원인을 찾지 못했다.
+
+## 시도.2
+1. [Xcode breakpoints 를 활용하여 AutoLayout 을 디버깅하는 방법](https://nshint.io/blog/2015/08/17/autolayout-breakpoints/)을 찾게 되었다.
+2. 해당 방법을 통해 한가지 힌트를 얻게 되었다.
+```Bash
+[Assert] Internal UIKit bug: Should never re-enter -_calculatedSystemLayoutSizeFittingSize:withHorizontalFittingPriority:verticalFittingPriority:hasIntentionallyCollapsedHeight:
+```
 
 ## 원인
 
