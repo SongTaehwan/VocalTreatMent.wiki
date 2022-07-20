@@ -5,7 +5,7 @@
 
 - UI 작업 후 아래의 `에러 로그`를 `Xcode Console` 에서 발견하였다. 그러나 `시뮬레이터 화면 상으로는 문제가 드나보이지는 않았다`.
 - StackView 의 Distribution 과 Spacing 속성을 문제의 시작점으로 보고 디버깅을 시작하였다.
-- Spacing 값이 아래의 에러를 발생시킨다는 것을 알게 되었다.
+- `Spacing 값이 아래의 에러를 발생시킨다는 것을 알게 되었다`.
 ```Bash
 (
     "<NSLayoutConstraint:0x600000e3dd60 'fittingSizeHTarget' UIStackView:0x7fcfce8061b0.width == 0   (active)>",
