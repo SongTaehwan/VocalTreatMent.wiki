@@ -25,38 +25,29 @@ The methods in the UIConstraintBasedLayoutDebugging category on UIView listed in
 
 ### 원인
 ```Swift
-		let timeControlStack = UIStackView(arrangedSubviews: [plusButton, minusButton])
+// Horizontal 스택뷰 안에 버튼 A, B
+let hStack = UIStackView(arrangedSubviews: [buttonA, buttonA])
 
-		timeControlStack.axis = .horizontal
-		timeControlStack.distribution = .fillEqually
-		timeControlStack.spacing = 16
+hStack.axis = .horizontal
+hStack.distribution = .fillEqually
+hStack.spacing = 16
 
-		timeControlStack.snp.makeConstraints { make in
-			make.height.equalTo(50)
-		}
+hStack.snp.makeConstraints { make in
+     make.height.equalTo(50)
+}
 
-		self.changeTimeLabel()
-		timeLabel.textAlignment = .center
+let vStack = UIStackView(arrangedSubviews: [timeLabel, timeControlStack, playButton])
 
-		playButton.setTitle("Play", for: .normal)
-		playButton.layer.cornerRadius = 10
-		playButton.isEnabled = time > 0
-		playButton.backgroundColor = playButton.isEnabled ? .systemGreen : .systemGray4
+vStack.axis = .vertical
+vStack.distribution = .fillProportionally
+vStack.spacing = 16
 
-		let stack = UIStackView(arrangedSubviews: [timeLabel, timeControlStack, playButton])
-
-		stack.axis = .vertical
-		stack.distribution = .fillProportionally
-		stack.spacing = 16
-
-		view.addSubview(stack)
-
-		stack.snp.makeConstraints { make in
-			make.centerX.equalTo(view.safeAreaLayoutGuide)
-			make.horizontalEdges.equalTo(view.safeAreaLayoutGuide).inset(30)
-			make.height.equalTo(160)
-			make.bottom.equalTo(view.safeAreaLayoutGuide).inset(100)
-		}
+stack.snp.makeConstraints { make in
+    make.centerX.equalTo(view.safeAreaLayoutGuide)
+    make.horizontalEdges.equalTo(view.safeAreaLayoutGuide).inset(30)
+    make.height.equalTo(160)
+    make.bottom.equalTo(view.safeAreaLayoutGuide).inset(100)
+}
 ```
 
 ### 시도
