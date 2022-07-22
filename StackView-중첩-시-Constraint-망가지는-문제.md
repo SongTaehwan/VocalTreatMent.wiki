@@ -48,9 +48,7 @@ The methods in the UIConstraintBasedLayoutDebugging category on UIView listed in
 
 따라서 System 이 hStack(Horizontal StackView) 의 레이아웃 크기를 결정 과정에서 너비 계산이 중복 실행되는 것이 문제의 원인이라고 가정하고 문제 해결을 접근하였다.
 
-
-
-## 원인
+## 해결
 
 ```Swift
 // Horizontal 스택뷰 안에 버튼 A, B
@@ -79,7 +77,5 @@ stack.snp.makeConstraints { make in
     make.bottom.equalTo(view.safeAreaLayoutGuide).inset(100)
 }
 ```
-
-## 해결
 
 ## 회고
