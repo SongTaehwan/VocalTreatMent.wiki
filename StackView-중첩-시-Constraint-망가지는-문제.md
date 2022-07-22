@@ -23,17 +23,32 @@ Make a symbolic breakpoint at UIViewAlertForUnsatisfiableConstraints to catch th
 The methods in the UIConstraintBasedLayoutDebugging category on UIView listed in <UIKitCore/UIView.h> may also be helpful.
 ```
 
-## 시도.1
+## 해결 과정.1
 1. `View Debugger` 를 통해 자세한 정보를 얻어보려고 시도했으나 `AutoLayout 과 관련된 경고나 에러를 발견할 수 없었다`.
 2. [비슷한 문제 상황에 대한 글](https://stackoverflow.com/a/41762594/12922859)을 찾게 되었고, View 를 만드는 방식에 문제가 있을지 모른다는 힌트를 얻게 된다.
 3. 레이아웃 코드를 다시 살펴보았으나 명확한 원인을 찾지 못했다.
 
-## 시도.2
+## 해결 과정.2
 1. [Xcode breakpoints 를 활용하여 AutoLayout 을 디버깅하는 방법](https://nshint.io/blog/2015/08/17/autolayout-breakpoints/)을 찾게 되었다.
-2. 해당 방법을 통해 한가지 힌트를 얻게 되었다.
+2. 해당 방법을 통해 `한가지 힌트`를 얻게 되었다.
+
 ```Bash
 [Assert] Internal UIKit bug: Should never re-enter -_calculatedSystemLayoutSizeFittingSize:withHorizontalFittingPriority:verticalFittingPriority:hasIntentionallyCollapsedHeight:
 ```
+메시지에서 말하는 `_calculatedSystemLayoutSizeFittingSize` 가 문제의 원인이라고 생각했다. 때문에 해당 `메소드가 실제로 존재하는지 찾아보았다.`
+
+## 해결 과정.3
+`UIView.h` 파일에서 `systemLayoutSizeFittingSize` 메소드를 발견하였고 해당 메소드가 내부적으로 `_calculatedSystemLayoutSizeFittingSize` 를 호출한다고 추측했다.
+
+그리고 아래의 로그에서 `fittingSizeHTarget` 라는 키워드와 `width == 0` 를 통해 hStack 의 <ins>너비 계산이 처음에는 0 에서 이후 다른 값으로 변경되어 `_calculatedSystemLayoutSizeFittingSize` 를 중복 호출한다고 가설을 세웠다.</ins>
+
+```Bash
+<NSLayoutConstraint:0x600000e3dd60 'fittingSizeHTarget' UIStackView:0x7fcfce8061b0.width == 0   (active)>
+```
+
+따라서 System 이 hStack(Horizontal StackView) 의 레이아웃 크기를 결정 과정에서 너비 계산이 중복 실행되는 것이 문제의 원인이라고 가정하고 문제 해결을 접근하였다.
+
+
 
 ## 원인
 
@@ -64,8 +79,6 @@ stack.snp.makeConstraints { make in
     make.bottom.equalTo(view.safeAreaLayoutGuide).inset(100)
 }
 ```
-
-## 시도
 
 ## 해결
 
