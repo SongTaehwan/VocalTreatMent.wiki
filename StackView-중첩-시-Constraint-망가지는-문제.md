@@ -6,6 +6,7 @@
 - UI 작업 후 아래의 `에러 로그`를 `Xcode Console` 에서 발견하였다. 그러나 `시뮬레이터 화면 상으로는 문제가 드나보이지는 않았다`.
 - StackView 의 Distribution 과 Spacing 속성을 문제의 시작점으로 보고 디버깅을 시작하였다.
 - `Spacing 값이 아래의 에러를 발생시킨다는 것을 알게 되었다`.
+  - Spacing 값이 1 이상이면 에러가 발생
 
 ```Bash
 (
@@ -21,6 +22,33 @@ Will attempt to recover by breaking constraint
 
 Make a symbolic breakpoint at UIViewAlertForUnsatisfiableConstraints to catch this in the debugger.
 The methods in the UIConstraintBasedLayoutDebugging category on UIView listed in <UIKitCore/UIView.h> may also be helpful.
+```
+
+```Swift
+// Vertical 스택뷰는 레이블과 Horizontal 스택뷰, 버튼을 가지고 있다.
+let vStack = UIStackView(arrangedSubviews: [title, hStack, buttonC])
+
+// Horizontal 스택뷰 안에 버튼 A, B
+let hStack = UIStackView(arrangedSubviews: [buttonA, buttonA])
+
+hStack.axis = .horizontal
+hStack.distribution = .fillEqually
+hStack.spacing = 16 // 🚨 에러 로그를 발생시킴
+
+hStack.snp.makeConstraints { make in
+     make.height.equalTo(50) // ❗️ 눈여겨 볼 곳
+}
+
+vStack.axis = .vertical
+vStack.distribution = .fillProportionally
+vStack.spacing = 16
+
+stack.snp.makeConstraints { make in
+    make.centerX.equalTo(view.safeAreaLayoutGuide)
+    make.horizontalEdges.equalTo(view.safeAreaLayoutGuide).inset(30)
+    make.height.equalTo(160)
+    make.bottom.equalTo(view.safeAreaLayoutGuide).inset(100)
+}
 ```
 
 ## 해결 과정.1
@@ -51,6 +79,9 @@ The methods in the UIConstraintBasedLayoutDebugging category on UIView listed in
 ## 해결
 
 ```Swift
+// Vertical 스택뷰는 레이블과 Horizontal 스택뷰, 버튼을 가지고 있다.
+let vStack = UIStackView(arrangedSubviews: [title, hStack, buttonC])
+
 // Horizontal 스택뷰 안에 버튼 A, B
 let hStack = UIStackView(arrangedSubviews: [buttonA, buttonA])
 
@@ -60,22 +91,12 @@ hStack.spacing = 16
 
 hStack.snp.makeConstraints { make in
      make.height.equalTo(50)
+     make.width.equalTo(vStack) // ✅ hStack 의 너비를 vStack 와 동일하게 설정
 }
-
-// Vertical 스택뷰는 레이블과 Horizontal 스택뷰, 버튼을 가지고 있다.
-let vStack = UIStackView(arrangedSubviews: [title, hStack, buttonC])
-
-vStack.axis = .vertical
-vStack.distribution = .fillProportionally
-vStack.spacing = 16
-
-stack.snp.makeConstraints { make in
-    make.centerX.equalTo(view.safeAreaLayoutGuide)
-    make.horizontalEdges.equalTo(view.safeAreaLayoutGuide).inset(30)
-    make.height.equalTo(160)
-
-    make.bottom.equalTo(view.safeAreaLayoutGuide).inset(100)
-}
+...
 ```
+hStack 의 너비를 vStack 의 너비와 동일하게 설정하였고 그 결과 AutoLayout 에러 로그도 사라지고 화면도 의도한대로 그려졌다.
+
 
 ## 회고
+hStack 의 너비가 처음에는 0 에서 이후 다른 값으로 변경되는 것이 문제의 원인이라고 가정한다면, 처음부터 vStack 의 너비와 동일하게 설정하면 해결할 수 있다고 생각했다.
