@@ -1,1 +1,1 @@
-- [StackView 중첩 시 Xcode Console 에만 노출되는 에러 해결하기](https://github.com/SongTaehwan/VocalTreatMent/wiki/StackView-%EC%A4%91%EC%B2%A9-%EC%8B%9C-Constraint-%EB%A7%9D%EA%B0%80%EC%A7%80%EB%8A%94-%EB%AC%B8%EC%A0%9C)
+- [StackView 중첩 시 Xcode Console 에만 노출되는 에러 해결하기](https://github.com/SongTaehwan/VocalTreatMent/wiki/StackView-%EC%A4%91%EC%B2%A9-%EC%8B%9C-Xcode-Console-%EC%97%90%EB%A7%8C-%EB%85%B8%EC%B6%9C%EB%90%98%EB%8A%94-%EC%97%90%EB%9F%AC-%ED%95%B4%EA%B2%B0%ED%95%98%EA%B8%B0)
