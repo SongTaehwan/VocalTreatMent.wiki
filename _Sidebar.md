@@ -1,1 +1,2 @@
+- [Audio 데이터 수집을 위한 프래임워크 선택 의사결정 과정](https://github.com/SongTaehwan/VocalTreatMent/wiki/1.-%EC%A0%81%ED%95%A9%ED%95%9C-%ED%94%84%EB%9E%98%EC%9E%84%EC%9B%8C%ED%81%AC-%EC%84%A0%ED%83%9D-%EC%9D%98%EC%82%AC%EA%B2%B0%EC%A0%95-%EA%B3%BC%EC%A0%95)
 - [StackView 중첩 시 Xcode Console 에만 노출되는 에러 해결하기](https://github.com/SongTaehwan/VocalTreatMent/wiki/2.-StackView-%EC%A4%91%EC%B2%A9-%EC%8B%9C-Xcode-Console-%EC%97%90%EB%A7%8C-%EB%85%B8%EC%B6%9C%EB%90%98%EB%8A%94-%EC%97%90%EB%9F%AC-%ED%95%B4%EA%B2%B0%ED%95%98%EA%B8%B0)
